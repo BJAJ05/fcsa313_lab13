@@ -1,0 +1,152 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/bjaj/Uni/4A/F.CSA313/fcsa313_lab13
+configfile: pyproject.toml
+plugins: platformdirs-4.15.1, cov-7.1.0, hypothesis-6.170.36
+collected 247 items
+
+tests_ai1/test_calc.py ................................................. [ 19%]
+.......................................FFF.............................. [ 48%]
+................................................................F....... [ 78%]
+....F.................................................                   [100%]
+
+=================================== FAILURES ===================================
+__________ test_total_score_component_out_of_range_raises[lab-40.01] ___________
+
+field = 'lab', value = 40.01
+
+    @pytest.mark.parametrize(
+        ("field", "value"),
+        [
+            # Ирц 0-10
+            ("att", -1), ("att", -0.01), ("att", 10.01), ("att", 11),
+            # Лаб 0-40 (спецификаци!)
+            ("lab", -1), ("lab", -0.01), ("lab", 40.01), ("lab", 41), ("lab", 50),
+            # Сорил тус бүр 0-10
+            ("quiz1", -1), ("quiz1", -0.01), ("quiz1", 10.01), ("quiz1", 11),
+            ("quiz2", -1), ("quiz2", -0.01), ("quiz2", 10.01), ("quiz2", 11),
+            # Шалгалт 0-30
+            ("exam", -1), ("exam", -0.01), ("exam", 30.01), ("exam", 31),
+        ],
+        ids=lambda v: str(v),
+    )
+    def test_total_score_component_out_of_range_raises(field, value):
+        # Бусад бүрэлдэхүүнийг хүчинтэй дээд утгаар нь тогтоож, зөвхөн нэгийг нь эвдэнэ
+        args = {**LIMITS, field: value}
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:248: Failed
+____________ test_total_score_component_out_of_range_raises[lab-41] ____________
+
+field = 'lab', value = 41
+
+    @pytest.mark.parametrize(
+        ("field", "value"),
+        [
+            # Ирц 0-10
+            ("att", -1), ("att", -0.01), ("att", 10.01), ("att", 11),
+            # Лаб 0-40 (спецификаци!)
+            ("lab", -1), ("lab", -0.01), ("lab", 40.01), ("lab", 41), ("lab", 50),
+            # Сорил тус бүр 0-10
+            ("quiz1", -1), ("quiz1", -0.01), ("quiz1", 10.01), ("quiz1", 11),
+            ("quiz2", -1), ("quiz2", -0.01), ("quiz2", 10.01), ("quiz2", 11),
+            # Шалгалт 0-30
+            ("exam", -1), ("exam", -0.01), ("exam", 30.01), ("exam", 31),
+        ],
+        ids=lambda v: str(v),
+    )
+    def test_total_score_component_out_of_range_raises(field, value):
+        # Бусад бүрэлдэхүүнийг хүчинтэй дээд утгаар нь тогтоож, зөвхөн нэгийг нь эвдэнэ
+        args = {**LIMITS, field: value}
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:248: Failed
+____________ test_total_score_component_out_of_range_raises[lab-50] ____________
+
+field = 'lab', value = 50
+
+    @pytest.mark.parametrize(
+        ("field", "value"),
+        [
+            # Ирц 0-10
+            ("att", -1), ("att", -0.01), ("att", 10.01), ("att", 11),
+            # Лаб 0-40 (спецификаци!)
+            ("lab", -1), ("lab", -0.01), ("lab", 40.01), ("lab", 41), ("lab", 50),
+            # Сорил тус бүр 0-10
+            ("quiz1", -1), ("quiz1", -0.01), ("quiz1", 10.01), ("quiz1", 11),
+            ("quiz2", -1), ("quiz2", -0.01), ("quiz2", 10.01), ("quiz2", 11),
+            # Шалгалт 0-30
+            ("exam", -1), ("exam", -0.01), ("exam", 30.01), ("exam", 31),
+        ],
+        ids=lambda v: str(v),
+    )
+    def test_total_score_component_out_of_range_raises(field, value):
+        # Бусад бүрэлдэхүүнийг хүчинтэй дээд утгаар нь тогтоож, зөвхөн нэгийг нь эвдэнэ
+        args = {**LIMITS, field: value}
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:248: Failed
+_________ test_total_score_result_always_within_0_100[10-41-10-10-30] __________
+
+att = 10, lab = 41, quiz1 = 10, quiz2 = 10, exam = 30
+
+    @pytest.mark.parametrize(
+        ("att", "lab", "quiz1", "quiz2", "exam"),
+        list(
+            itertools.product(
+                [0, 10, 11],          # att: min, max, хэтэрсэн
+                [0, 40, 41, 50],      # lab: min, max, хэтэрсэн
+                [0, 10],              # quiz1
+                [0, 10],              # quiz2
+                [0, 30, 31],          # exam: min, max, хэтэрсэн
+            )
+        ),
+    )
+    def test_total_score_result_always_within_0_100(att, lab, quiz1, quiz2, exam):
+        # Спецификаци: "Буцаах утга ҮРГЭЛЖ 0-100 хооронд байна."
+        # Өөрөөр хэлбэл функц ValueError шидэх эсвэл 0-100 доторх утга буцаах ёстой.
+        try:
+            result = calc.total_score(att, lab, quiz1, quiz2, exam)
+        except ValueError:
+            return
+>       assert 0 <= result <= 100
+E       assert 101 <= 100
+
+tests_ai1/test_calc.py:271: AssertionError
+_________ test_total_score_result_always_within_0_100[10-50-10-10-30] __________
+
+att = 10, lab = 50, quiz1 = 10, quiz2 = 10, exam = 30
+
+    @pytest.mark.parametrize(
+        ("att", "lab", "quiz1", "quiz2", "exam"),
+        list(
+            itertools.product(
+                [0, 10, 11],          # att: min, max, хэтэрсэн
+                [0, 40, 41, 50],      # lab: min, max, хэтэрсэн
+                [0, 10],              # quiz1
+                [0, 10],              # quiz2
+                [0, 30, 31],          # exam: min, max, хэтэрсэн
+            )
+        ),
+    )
+    def test_total_score_result_always_within_0_100(att, lab, quiz1, quiz2, exam):
+        # Спецификаци: "Буцаах утга ҮРГЭЛЖ 0-100 хооронд байна."
+        # Өөрөөр хэлбэл функц ValueError шидэх эсвэл 0-100 доторх утга буцаах ёстой.
+        try:
+            result = calc.total_score(att, lab, quiz1, quiz2, exam)
+        except ValueError:
+            return
+>       assert 0 <= result <= 100
+E       assert 110 <= 100
+
+tests_ai1/test_calc.py:271: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai1/test_calc.py::test_total_score_component_out_of_range_raises[lab-40.01]
+FAILED tests_ai1/test_calc.py::test_total_score_component_out_of_range_raises[lab-41]
+FAILED tests_ai1/test_calc.py::test_total_score_component_out_of_range_raises[lab-50]
+FAILED tests_ai1/test_calc.py::test_total_score_result_always_within_0_100[10-41-10-10-30]
+FAILED tests_ai1/test_calc.py::test_total_score_result_always_within_0_100[10-50-10-10-30]
+======================== 5 failed, 242 passed in 0.44s =========================
