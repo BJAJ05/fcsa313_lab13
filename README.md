@@ -44,7 +44,9 @@ Assertion нь спекээс гаргасан хүлээгдэх утга би�
 ```python
 def test_22():
     var_70 = 8.153161643857453
-    var_119 = calc_.total_score(att=var_70, lab=var_70, quiz1=var_70, quiz2=False, exam=var_70)
+    var_119 = calc_.total_score(
+        att=var_70, lab=var_70, quiz1=var_70, quiz2=False, exam=var_70
+    )
     assert var_119 == pytest.approx(32.612646575429814, abs=0.01, rel=0.01)
     var_120 = calc_.scholarship(gpa_val=3.8, credits=var_119, has_violation=False)
     assert var_120 == 100
@@ -104,7 +106,7 @@ def test_12():
 | `test_scholarship_violation_and_output_set` | Инвариант, гаралтын олонлог | зөрчилтэй бол 0; үр дүн {0, 50, 70, 100}-ийн нэг |
 | `test_scholarship_error_contract` | Алдааны гэрээ | gpa < 0, gpa > 4 эсвэл credits < 0 → ValueError |
 | `test_total_score_range_and_sum` | Муж / инвариант | спекийн мужид үр дүн = талбаруудын нийлбэр ба 0-100 |
-| `test_total_score_error_contract_{att,lab,quiz1,quiz2,exam}`, `..._lab_below_zero` | Алдааны гэрээ (талбар бүр) | НЭГ талбарыг спекийн мужаас гадуур (доод ба дээд талд), бусдыг мужид нь үүсгэхэд → ValueError |
+| `test_total_score_error_contract_{att,lab,quiz1,quiz2,exam}`, `test_total_score_error_contract_lab_below_zero` | Алдааны гэрээ (талбар бүр) | НЭГ талбарыг спекийн мужаас гадуур (доод ба дээд талд), бусдыг мужид нь үүсгэхэд → ValueError |
 
 ```bash
 pytest tests_hypothesis 2>&1 | tee results/hypothesis-bug.txt
@@ -169,7 +171,7 @@ results/cov-hypothesis.json: Line 39/39 = 100.0%  Branch 30/30 = 100.0%
 | `test_total_score_component_out_of_range_raises[lab-40.01]`, `[lab-41]`, `[lab-50]` | `Failed: DID NOT RAISE <class 'ValueError'>` | Код (`lab > 50`, спек 0-40) | `xfail(strict=True)` |
 | `test_total_score_result_always_within_0_100[10-41-10-10-30]` | `assert 101 <= 100` | Код | `xfail(strict=True)` |
 | `test_total_score_result_always_within_0_100[10-50-10-10-30]` | `assert 110 <= 100` | Код | `xfail(strict=True)` |
-| `test_total_score_accepts_exactly_spec_range[lab]` (давталт) | `AssertionError: lab (спец 0-40): спецификацийн эсрэг хариу өгсөн утгууд [40.5, 41.0, ..., 50.0]` | Код | `xfail(strict=True)` |
+| `test_total_score_accepts_exactly_spec_range[lab]` (давталт) | `AssertionError: lab (спец 0-40): спецификацийн эсрэг хариу өгсөн утгууд [40.5, 41.0, 41.5, 42.0, 42.5, 43.0, 43.5, 44.0, 44.5, 45.0, 45.5, 46.0, 46.5, 47.0, 47.5, 48.0, 48.5, 49.0, 49.5, 50.0]` | Код | `xfail(strict=True)` |
 
 | | Тест | Line % | Branch % |
 | --- | --- | --- | --- |
@@ -202,7 +204,7 @@ results/cov-hypothesis.json: Line 39/39 = 100.0%  Branch 30/30 = 100.0%
 
 Спецификаци өгсөн үед л олох боломжтой: спекгүй бол AI-д байгаа цорын ганц oracle нь код (`lab > 50`) тул тэр "lab <= 50 хүчинтэй" гэж үзээд `total_score(10, 50, 10, 10, 30) == 110` маягаар алдааг Pynguin шиг "зөв" гэж батлах байсан. Docstring-ийн "лаб 0-40", "ҮРГЭЛЖ 0-100" нь кодоос хараат бус oracle болж lab = 41-ийг буруу гэж хэлэх үндэс өгсөн.
 
-Давталтын өмнө хоёр багцын Missing багана хоосон (100% / 100%) байсан тул Prompt 2-оор хамрагдаагүй мөр биш, амьд үлдэж болох мутантуудыг алах тест хүссэн. 71 (Claude), 37 (ChatGPT) тест нэмэгдсэн ч хамралт 100% / 100% хэвээр: хамралт аль хэдийн дүүрсэн тул цаашид сайжруулалтыг хэмжиж, чиглүүлж чадахгүй болсон.
+Давталтын өмнө хоёр багцын Missing багана хоосон (100% / 100%) байсан тул Prompt 2-оор хамрагдаагүй мөр биш, амьд үлдэж болох мутантуудыг алах тест хүссэн. 72 (Claude), 37 (ChatGPT) тест нэмэгдсэн ч хамралт 100% / 100% хэвээр: хамралт аль хэдийн дүүрсэн тул цаашид сайжруулалтыг хэмжиж, чиглүүлж чадахгүй болсон.
 
 ## Харьцуулалт
 
