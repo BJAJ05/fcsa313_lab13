@@ -55,3 +55,17 @@ Failing test case: test_total_score_error_contract_lab(
     exam=0,  # or any other generated value
 )
 ```
+
+Сөрөг жишээг `@example(att=0, lab=41, quiz1=0, quiz2=0, exam=0)` + `@pytest.mark.xfail(strict=True)`-ээр тогтоосон.
+
+```bash
+pytest tests_hypothesis --cov=calc --cov-branch --cov-report=term-missing --cov-report=json:results/cov-hypothesis.json 2>&1 | tee results/pytest-hypothesis.txt
+python covpct.py results/cov-hypothesis.json
+```
+
+Үр дүн ([`results/pytest-hypothesis.txt`](results/pytest-hypothesis.txt), [`results/cov-hypothesis.json`](results/cov-hypothesis.json)):
+
+```
+14 passed, 1 xfailed
+results/cov-hypothesis.json: Line 39/39 = 100.0%  Branch 30/30 = 100.0%
+```
