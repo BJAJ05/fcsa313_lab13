@@ -27,3 +27,31 @@ python covpct.py results/cov-pynguin.json
 24 passed, 1 xfailed
 results/cov-pynguin.json: Line 38/39 = 97.4%  Branch 29/30 = 96.7%
 ```
+
+## Хэсэг B: Hypothesis
+
+Шинж чанарууд: [`tests_hypothesis/test_properties.py`](tests_hypothesis/test_properties.py)
+
+```bash
+pytest tests_hypothesis 2>&1 | tee results/hypothesis-bug.txt
+```
+
+Үр дүн ([`results/hypothesis-bug.txt`](results/hypothesis-bug.txt)):
+
+```
+FAILED tests_hypothesis/test_properties.py::test_total_score_error_contract_lab
+========================= 1 failed, 12 passed in 1.19s =========================
+```
+
+Сөрөг жишээ:
+
+```
+Failed: DID NOT RAISE <class 'ValueError'>
+Failing test case: test_total_score_error_contract_lab(
+    att=0,  # or any other generated value
+    lab=41,
+    quiz1=0,  # or any other generated value
+    quiz2=0,  # or any other generated value
+    exam=0,  # or any other generated value
+)
+```
